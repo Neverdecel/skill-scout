@@ -14,3 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 scripts/validate.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Agent Skills spec check
+        run: |
+          pip install skills-ref==0.1.1
+          for dir in skills/*/ examples/*/; do agentskills validate "$dir"; done  # skills-ref installs `agentskills`
