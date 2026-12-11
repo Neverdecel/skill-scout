@@ -1,17 +1,11 @@
 ---
 name: terraform-plan-review
-description: Review and apply this team's Terraform changes using the saved-plan procedure. Use when preparing, reviewing, or applying Terraform plans for this team's environments.
+description: Reviews and applies this team's Terraform changes through the saved-plan procedure in the blue workspace, with the on-call owner reviewing the exact plan. Use when preparing, reviewing, or applying Terraform changes for this team.
 ---
 
 # Terraform plan review
 
-This team reviews the exact saved plan before applying an infrastructure change.
-
-1. Confirm the intended backend, workspace, and environment using the repository's documented procedure.
-2. Validate the configuration, then run `terraform plan -out=<plan-file>`.
-3. Inspect `terraform show <plan-file>`, highlighting replacements, deletions, and unexpected changes.
-4. Obtain the user's explicit approval of that plan before running `terraform apply <plan-file>`.
-5. If inputs, configuration, or infrastructure state change, generate a new plan and repeat review.
-
-Verify the apply result and the affected resources using the project's normal checks.
-Treat saved plans as sensitive local artifacts; never commit or embed their contents in a skill.
+1. Verify the workspace is `blue`.
+2. Save the plan: `terraform plan -out=<plan-file>`.
+3. Review that exact saved plan (`terraform show <plan-file>`) with the on-call owner.
+4. Apply only the reviewed artifact: `terraform apply <plan-file>`.

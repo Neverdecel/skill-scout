@@ -18,14 +18,16 @@ script. It does **not** test whether a model follows the skills.
 Wording changes can change model behavior. Run the affected cases in
 [evals/SCENARIOS.md](evals/SCENARIOS.md) in a disposable environment, with at
 least one harness and one model. In the PR, include the harness and model
-versions and what you saw, including failures. Review the actual proposals and
+versions and what you saw, including failures, and update the coverage table
+in [evals/RESULTS.md](evals/RESULTS.md). Review the actual proposals and
 saved files, not only whether something was written.
 
 ## Pull requests
 
 1. Branch from `main` and keep the change focused.
 2. Update `README.md` and `docs/` when behavior or install paths change.
-3. The `validate` check must pass.
+3. Add a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md).
+4. The `validate` check must pass.
 
 ## Issues
 
