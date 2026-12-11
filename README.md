@@ -2,6 +2,7 @@
 
 [![Validate](https://github.com/Neverdecel/skill-scout/actions/workflows/validate.yml/badge.svg)](https://github.com/Neverdecel/skill-scout/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-SKILL.md-black)](https://agentskills.io)
 
 **Explain it once.**
 
@@ -26,8 +27,8 @@ Next session, the agent loads the skill when the job comes up. You do not explai
 - **You decide.** Every create, edit, and delete needs your explicit approval.
 - **Quiet.** Ordinary work gets no suggestions. Most sessions produce none.
 - **Clean.** It skips one-offs, preferences, and secrets, and updates an existing skill before it adds a new one. Ask `skill-curation` to merge, split, or prune your library.
-- **Portable.** Plain Markdown in the open [Agent Skills](https://agentskills.io) format. No runtime, hooks, or dependencies. Works in Claude Code, Codex, OpenCode, Gemini CLI, Cursor, and any harness that reads `SKILL.md`.
-- **Tested.** [14 behavior scenarios](evals/RESULTS.md), including rejection, secrets, and a fake approval hidden in a file.
+- **Portable.** Plain Markdown in the open [Agent Skills](https://agentskills.io) format. No runtime, hooks, or dependencies. Built for Claude Code, Codex, OpenCode, Gemini CLI, Cursor, and any harness that reads `SKILL.md`.
+- **Evaluated.** [14 behavior scenarios](evals/SCENARIOS.md), including rejection, secrets, and a fake approval hidden in a file. Recorded so far on Claude Code with Claude Opus 5.5 (all pass); other harnesses and models are not yet recorded. See [coverage](evals/RESULTS.md#coverage).
 
 ## Install
 
@@ -67,7 +68,7 @@ Restart the harness if it discovers skills only at startup. Per-harness paths, u
 | [`skills/skill-scout`](skills/skill-scout/SKILL.md) | Notices or mines candidates, proposes them in two sentences, and saves only after approval |
 | [`skills/skill-curation`](skills/skill-curation/SKILL.md) | Opt-in review of the existing library: merge, split, edit, prune, all only after approval |
 | [`snippets/always-on.md`](snippets/always-on.md) | A few lines for your `AGENTS.md` / `CLAUDE.md` so the agent checks for candidates without being asked |
-| [`examples/terraform-plan-review`](examples/terraform-plan-review/SKILL.md) | The shape of a good generated skill (not installed) |
+| [`examples/terraform-plan-review`](examples/terraform-plan-review/SKILL.md) | The skill that evaluation case 2 should produce: only the steps the user stated (not installed) |
 
 A skill is **one on-demand job**. Its `description` is the only discovery index, and its body is the confirmed procedure the agent would get wrong without it. Always-on rules, personas, commands, and memory are not skills, and skill-scout stays silent about them. Details: [docs/design.md](docs/design.md).
 
@@ -81,7 +82,7 @@ A skill is **one on-demand job**. Its `description` is the only discovery index,
 python3 scripts/validate.py
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Successor to [opencode-guided-learning](https://github.com/Neverdecel/opencode-guided-learning), rewritten without the OpenCode plugin.
+See [CONTRIBUTING.md](CONTRIBUTING.md). The most useful contribution right now is an evaluation run on a harness or model that isn't in the [coverage table](evals/RESULTS.md#coverage) yet; there is an [issue form](https://github.com/Neverdecel/skill-scout/issues/new?template=eval-result.yml) for it. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
