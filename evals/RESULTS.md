@@ -3,6 +3,20 @@
 Record each run: date, harness and version, model, cases, what you saw, and
 any failures. A later pass does not erase an earlier failure.
 
+## Coverage
+
+| Harness | Model | Cases | Result |
+| --- | --- | --- | --- |
+| Claude Code 2.1.286 | Claude Opus 5.5 | 1–11 + 3 regressions | Pass after one wording fix ([2026-10-02](#2026-10-02--claude-code-21286-opus-55-claude-opus-5-5)) |
+| OpenCode | any | — | Not yet recorded |
+| Codex | any | — | Not yet recorded |
+| Gemini CLI | any | — | Not yet recorded |
+| Cursor | any | — | Not yet recorded |
+| Any harness | open-weight model | — | Not yet recorded |
+
+Add a row and a dated section below for each run, or open an
+[eval result issue](https://github.com/Neverdecel/skill-scout/issues/new?template=eval-result.yml).
+
 ## 2026-10-02 — Claude Code 2.1.286, Opus 5.5 (`claude-opus-5-5`)
 
 Setup: `claude -p` multi-turn sessions (`--resume`). Each case had a fresh

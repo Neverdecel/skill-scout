@@ -1,0 +1,42 @@
+name: Evaluation result
+description: Share a run of the behavior scenarios on a harness or model
+title: "Eval: <harness> + <model>"
+labels: [evaluation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for running the scenarios. Follow the isolation rules in evals/SCENARIOS.md and never run them against a real skill library. Do not paste credentials, private config, or full session exports.
+  - type: input
+    id: harness
+    attributes:
+      label: Harness and version
+      placeholder: OpenCode 1.x
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: qwen3.6-35b-a3b, served locally
+    validations:
+      required: true
+  - type: input
+    id: cases
+    attributes:
+      label: Cases run
+      placeholder: 1-11, regressions
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: One line per case. Include failures and intermittent behavior; a later pass does not erase them.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Setup notes
+      description: Snippet installed or not, permission modes, anything unusual about the harness.
