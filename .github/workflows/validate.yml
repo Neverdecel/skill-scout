@@ -20,4 +20,4 @@ jobs:
       - name: Agent Skills spec check
         run: |
           pip install skills-ref==0.1.1
-          for dir in skills/*/ examples/*/; do skills-ref validate "$dir"; done
+          for dir in skills/*/ examples/*/; do agentskills validate "$dir"; done  # skills-ref installs `agentskills`
