@@ -16,12 +16,12 @@ The folder name must equal `name`.
 
 ## Frontmatter
 
-Only `name` and `description`, as plain YAML:
+Only `name` and `description`, as YAML:
 
 ```yaml
 ---
 name: terraform-plan-review
-description: Review and apply this team's Terraform changes using the saved-plan procedure. Use when preparing, reviewing, or applying Terraform plans for this team's environments.
+description: "Review and apply this team's Terraform changes using the saved-plan procedure. Use when preparing, reviewing, or applying Terraform plans for this team's environments."
 ---
 ```
 
@@ -33,6 +33,10 @@ description: Review and apply this team's Terraform changes using the saved-plan
   other known skills' descriptions. Do not use a restrictive
   "Use ONLY when" gate; that gate is for opt-in tooling skills such as
   this one, not for saved procedures.
+- When you write a `description`, wrap it in double quotes, as above:
+  unquoted, a colon followed by a space is invalid YAML and strict harnesses
+  reject the skill. Do not use double quotes or backslashes inside it. An
+  existing unquoted description that parses is fine; leave it.
 
 ## Body
 
@@ -41,8 +45,8 @@ description: Review and apply this team's Terraform changes using the saved-plan
 - Give one default with an escape hatch, not a menu of equal options.
 - Leave out the reason for saving: no repetition counts, conversation
   references, transcripts, or "needed on the last three rollouts".
-- Add nothing the user did not state, not even a sensible safeguard or
-  a "what if it fails" step. If something seems missing, ask about it
+- Add nothing the user did not state, not even a sensible safeguard, a
+  "what if it fails" step, or the command you would use for a step. If something seems missing, ask about it
   in the proposal instead.
 - Leave out generic teaching and the current task's status or outcome.
 - No secrets. Use placeholders such as `<plan-file>` for values.

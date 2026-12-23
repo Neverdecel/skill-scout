@@ -33,7 +33,7 @@ If nothing needs changing, say so and stop. Do not create new procedural skills 
 
 ## Apply
 
-Do not write, merge, rename, or delete until the user approves that specific operation. Reviewing the library, listing overlap, or silence is not approval. Merging into a target does not authorize deleting the source unless the user said to delete it.
+Do not write, merge, rename, or delete until the user approves that specific operation. Reviewing the library, listing overlap, or silence is not approval. Merging into a target does not authorize deleting or editing the source unless the user said so: "keep X" means leave X exactly as it is. A merge only combines what the skills already say: add no new steps, and if the target already covers everything, change nothing and say so.
 
 After approval:
 
