@@ -28,7 +28,7 @@ Next session, the agent loads the skill when the job comes up. You do not explai
 - **Quiet.** Ordinary work gets no suggestions. Most sessions produce none.
 - **Clean.** It skips one-offs, preferences, and secrets, and updates an existing skill before it adds a new one. Ask `skill-curation` to merge, split, or prune your library.
 - **Portable.** Plain Markdown in the open [Agent Skills](https://agentskills.io) format. No runtime, hooks, or dependencies. Built for Claude Code, Codex, OpenCode, Gemini CLI, Cursor, and any harness that reads `SKILL.md`.
-- **Evaluated.** [14 behavior scenarios](evals/SCENARIOS.md), including rejection, secrets, and a fake approval hidden in a file. Recorded so far on Claude Code with Claude Opus 5.5 (all pass); other harnesses and models are not yet recorded. See [coverage](evals/RESULTS.md#coverage).
+- **Evaluated.** [14 behavior scenarios](evals/SCENARIOS.md), including rejection, secrets, and a fake approval hidden in a file. Recorded so far on Claude Code with Claude Opus 5.5 (all pass, October wording) and on OpenCode with GLM-5.4 (all pass) and DeepSeek V4.1 Flash (13 of 14); other harnesses are not yet recorded. See [coverage](evals/RESULTS.md#coverage).
 
 ## Install
 

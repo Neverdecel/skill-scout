@@ -1,8 +1,19 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 — 2026-12-23
+
+First release: the `skill-scout` and `skill-curation` skills, the always-on snippet, the validator, and evaluation runs on Claude Code and OpenCode. The entries below are changes since the first public version in October.
+
+### Known issues
+- DeepSeek V4.1 Flash once proposed a topic on the snippet's ignore list (1 of 7 runs). It wrote nothing.
+- Without the always-on snippet, a model may merge skills without loading `skill-curation`, and then add steps you didn't state.
+- The Claude Code results are from October, before the changes to merging, quoting and commands below.
 
 ### Fixed
+- The snippet now tells the agent to load `skill-curation` before it merges, edits, cleans up or deletes existing skills. Without it, models sometimes rewrote a skill the user asked to keep, or added steps.
+- A merge adds no new steps, and "keep X" means leave X exactly as it is.
+- Saved descriptions are always double-quoted. Unquoted ones containing `: ` were invalid YAML, which strict harnesses reject.
+- Saved skills no longer include commands the user didn't state.
 - `examples/terraform-plan-review` now shows what evaluation case 2 should produce: only the four steps the user stated (blue workspace, saved plan, on-call owner review, apply that artifact). The old version added a re-plan safeguard and generic steps, which `skill-format.md` forbids.
 - Removed the README link to `opencode-guided-learning`, which isn't public.
 
@@ -10,10 +21,7 @@
 - The README now says the skills are evaluated, and on which harness and model, instead of "Tested".
 
 ### Added
+- Evaluation runs on OpenCode with GLM-5.4 (14 of 14 pass) and DeepSeek V4.1 Flash (13 of 14).
 - A coverage table in `evals/RESULTS.md`, and an issue form for sharing evaluation runs.
 - A CI check against the Agent Skills spec with `skills-ref`, for skills and the example.
 - This changelog.
-
-## 0.1.0 (untagged)
-
-- `skill-scout` and `skill-curation` skills, the always-on snippet, the validator, and the first evaluation run (Claude Code, Claude Opus 5.5).
