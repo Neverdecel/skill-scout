@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.1 — 2026-12-25
+
+### Fixed
+- README: the manual install creates the skills folder first; the copy failed when it didn't exist.
+
+### Changed
+- README: states once, above the list of benefits, that approval, quietness and what gets skipped are instructions to the model, not guarantees.
+- README: the evaluation summary no longer calls the 14 checks "14 behavior scenarios", and names the harnesses without recorded runs.
+- README: "Limits" covers loading saved skills, including on Codex.
+- README: the example is no longer described as containing only the steps the user stated.
+- README: says who maintains the project, with help from AI agents.
+
 ## 0.1.0 — 2026-12-23
 
 First release: the `skill-scout` and `skill-curation` skills, the always-on snippet, the validator, and evaluation runs on Claude Code and OpenCode. The entries below are changes since the first public version in October.
