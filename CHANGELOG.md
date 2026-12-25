@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0 — 2026-12-25
+
+### Added
+- Claude Code plugin: `/plugin install skill-scout --marketplace Neverdecel/skill-scout` (Claude Code 2.1.275 or later). It contains the two skills, not the always-on snippet.
+- `license: MIT` in the frontmatter of both skills. The validator requires it there, and not in generated skills.
+- `docs/installation.md`: Cursor, now the Grok Build desktop app.
+- `docs/installation.md` and `docs/design.md`: how Codex hides or shortens skill descriptions, and what that means for finding a skill.
+
+### Fixed
+- `examples/terraform-plan-review` contains only the three steps stated in evaluation case 2. It had `terraform` commands and a separate "save the plan" step that the user never stated.
+
+### Changed
+- `CONTRIBUTING.md`: contributors branch from `next` and open the pull request against `next`.
+
+The instructions in the skills and the snippet are unchanged, so there are no new evaluation runs.
+
 ## 0.1.1 — 2026-12-25
 
 ### Fixed
