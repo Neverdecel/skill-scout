@@ -92,6 +92,8 @@ python3 scripts/validate.py
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). The most useful contribution right now is an evaluation run on a harness or model with no recorded result in the [coverage table](evals/RESULTS.md#coverage); there is an [issue form](https://github.com/Neverdecel/skill-scout/issues/new?template=eval-result.yml) for it. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
+Maintained by [@Neverdecel](https://github.com/Neverdecel) with help from AI agents.
+
 ## License
 
 [MIT](LICENSE). Vulnerability reports: [SECURITY.md](SECURITY.md).
