@@ -24,7 +24,8 @@ saved files, not only whether something was written.
 
 ## Pull requests
 
-1. Branch from `main` and keep the change focused.
+1. Branch from `next`, open the pull request against `next`, and keep the
+   change focused. `main` holds the released version.
 2. Update `README.md` and `docs/` when behavior or install paths change.
 3. Add a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md).
 4. The `validate` check must pass.
