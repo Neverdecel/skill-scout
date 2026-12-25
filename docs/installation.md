@@ -15,10 +15,16 @@ directory. Use a global directory to use them in every project.
 | OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
+| Cursor (now the Grok Build desktop app) | `~/.cursor/skills/` | `.cursor/skills/` |
 
 These paths change over time. If yours is not listed, check your
 harness's documentation for "skills" or "SKILL.md". Many harnesses read
 several of these directories.
+
+Cursor was renamed Grok Build on 2026-11-30. The desktop app also reads
+`~/.agents/skills/` and `.agents/skills/`
+([documentation](https://docs.grok.com/build/agents-window/skills)). The Grok
+Build terminal app looks in different directories; see its documentation.
 
 ```sh
 git clone https://github.com/Neverdecel/skill-scout.git
@@ -36,6 +42,26 @@ ln -s "$PWD/skill-scout/skills/skill-curation" ~/.agents/skills/skill-curation
 
 With the [`skills` CLI](https://github.com/vercel-labs/skills):
 `npx skills add Neverdecel/skill-scout`.
+
+### Codex: skill descriptions
+
+Codex CLI 0.176.0 and later gives the model only the name and location of each
+skill by default, not its description
+([documentation](https://learn.chatgpt.com/docs/build-skills)). A job that
+appears only in the description is then not enough for Codex to find the skill.
+You can:
+
+- Name the skill in your prompt: `$skill-scout`, or pick it with `/skills`.
+- Add the always-on snippet. It names both skills and says when to load them.
+- Approve a skill name that says what the job is, such as
+  `terraform-plan-review`.
+- Show descriptions again: set `omit_skill_descriptions = false` under
+  `[features]` in `~/.codex/config.toml` and restart Codex.
+
+With descriptions on, a large library can still lose them. The skill list gets
+up to 2% of the model's context window by default. Over that limit, Codex
+first shortens descriptions, then leaves out some skills and shows a warning.
+`skills.max_context_tokens` changes the limit, up to 10,000 tokens.
 
 ### Harnesses without native skills
 
@@ -69,6 +95,7 @@ file your harness always loads:
 | OpenCode | `~/.config/opencode/AGENTS.md` | `AGENTS.md` |
 | Codex | `~/.codex/AGENTS.md` | `AGENTS.md` |
 | Gemini CLI | `~/.gemini/GEMINI.md` | `GEMINI.md` |
+| Cursor (now the Grok Build desktop app) | User Rules, in **Customize → Rules** | `AGENTS.md` |
 
 Put topics you never want suggested under the snippet's ignore list, one per
 line.

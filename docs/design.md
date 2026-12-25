@@ -63,6 +63,15 @@ real signals (a confirmed repeated procedure, an explicit mining request).
 Generated skills never use the gate. They state what + when like any normal
 skill.
 
+Not every harness shows descriptions to the model. Codex CLI 0.176.0 and later
+lists only names and locations by default. With descriptions turned on, it
+shortens them first when the skill list exceeds its context budget, then leaves
+out some skills ([documentation](https://learn.chatgpt.com/docs/build-skills),
+read 2026-12-25). So the name has to describe the job by itself: a trigger term
+that appears only in the description may never reach the model. The snippet
+helps for the two bundled skills because it names them. We have no recorded
+evaluation on Codex. For users: [installation.md](installation.md#codex-skill-descriptions).
+
 ## Limits
 
 Consent and secret exclusion are instructions to the model. They are not a
