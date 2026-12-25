@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- README: the manual install creates the skills folder first; the copy failed when it didn't exist.
+
+### Changed
+- README: consent, quietness and secret exclusion are described as instructions to the model. The evaluation summary says which 14 checks ran, and "Limits" covers loading saved skills, including on Codex.
+
 ## 0.1.0 — 2026-12-23
 
 First release: the `skill-scout` and `skill-curation` skills, the always-on snippet, the validator, and evaluation runs on Claude Code and OpenCode. The entries below are changes since the first public version in October.
