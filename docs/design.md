@@ -20,8 +20,8 @@ Maintainer notes. Users can skip this.
 
 ## The skill entity
 
-A **skill** is one on-demand job: a named folder whose `description` is the
-only discovery index, and whose body is the confirmed procedure the agent
+A **skill** is one on-demand job: a named folder whose `name` and
+`description` are how the agent finds it, and whose body is the confirmed procedure the agent
 would get wrong without it.
 
 It must be procedural, on-demand, discoverable (what + when + trigger terms),

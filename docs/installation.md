@@ -24,7 +24,9 @@ several of these directories.
 Cursor was renamed Grok Build on 2026-11-30. The desktop app also reads
 `~/.agents/skills/` and `.agents/skills/`
 ([documentation](https://docs.grok.com/build/agents-window/skills)). The Grok
-Build terminal app looks in different directories; see its documentation.
+Build terminal app also reads `~/.agents/skills/`, so use that directory to
+have the skills in both. Its project directory is `.grok/skills/`
+([documentation](https://docs.grok.com/build/features/skills-plugins-marketplaces)).
 
 ```sh
 git clone https://github.com/Neverdecel/skill-scout.git
