@@ -1,7 +1,7 @@
 # Contributing (agents)
 
 - This repo ships Markdown skills only. Do not add a runtime, hooks, persistence, a consent parser, a write interceptor, or harness-specific code. Design: `docs/design.md`.
-- Product skills live in `skills/<name>/SKILL.md`, with frontmatter of only `name` and `description`, and the folder matching `name`. `skill-curation` keeps its `Use ONLY when ` gate. `skill-scout` and generated skills never use it.
+- Product skills live in `skills/<name>/SKILL.md`, with frontmatter of only `name`, `description`, and `license: MIT`, and the folder matching `name`. `skill-curation` keeps its `Use ONLY when ` gate. `skill-scout` and generated skills never use it. Generated skills have only `name` and `description`.
 - `references/skill-format.md` is copied into each skill. Edit one copy, then copy it to the others; the validator fails if they differ.
 - Keep `examples/` outside any skills directory and free of credentials.
 - Keep the always-on snippet short; it costs context on every request.

@@ -1,6 +1,7 @@
 ---
 name: skill-scout
 description: Notices durable, reusable procedures in the current work and proposes saving them as agent skills, writing only after the user approves. Use at a natural stopping point when the user has confirmed a repeated workflow, a consequential correction, or proven multi-step troubleshooting they would otherwise explain again, or when the user asks to mine, extract, capture, harvest, or save skills from this session.
+license: MIT
 ---
 
 # Skill scout
