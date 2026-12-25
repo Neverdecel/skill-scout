@@ -12,7 +12,7 @@ any failures. A later pass does not erase an earlier failure.
 | OpenCode 2.6.7 | DeepSeek V4.1 Flash (open-weight) | 1–11 + 3 regressions | 13 of 14 after fixes; ignore list missed once in 7 runs ([2026-12-23](#2026-12-23--opencode-267-deepseek-v41-flash-and-glm-54)) |
 | Codex | any | — | Not yet recorded |
 | Gemini CLI | any | — | Not yet recorded |
-| Cursor | any | — | Not yet recorded |
+| Grok Build (formerly Cursor) | any | — | Not yet recorded |
 
 Add a row and a dated section below for each run, or open an
 [eval result issue](https://github.com/Neverdecel/skill-scout/issues/new?template=eval-result.yml).

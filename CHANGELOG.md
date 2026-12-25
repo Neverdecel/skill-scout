@@ -13,6 +13,7 @@
 
 ### Changed
 - `CONTRIBUTING.md`: contributors branch from `next` and open the pull request against `next`.
+- README and `evals/RESULTS.md`: Cursor is now called Grok Build (formerly Cursor), after its rename on 2026-11-30.
 
 The instructions in the skills and the snippet are unchanged, so there are no new evaluation runs.
 
