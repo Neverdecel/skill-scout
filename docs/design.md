@@ -20,8 +20,8 @@ Maintainer notes. Users can skip this.
 
 ## The skill entity
 
-A **skill** is one on-demand job: a named folder whose `description` is the
-only discovery index, and whose body is the confirmed procedure the agent
+A **skill** is one on-demand job: a named folder whose `name` and
+`description` are how the agent finds it, and whose body is the confirmed procedure the agent
 would get wrong without it.
 
 It must be procedural, on-demand, discoverable (what + when + trigger terms),
@@ -62,6 +62,22 @@ ordinary work. `skill-scout` has no gate: its description has to match
 real signals (a confirmed repeated procedure, an explicit mining request).
 Generated skills never use the gate. They state what + when like any normal
 skill.
+
+Not every harness shows descriptions to the model. Codex CLI 0.176.0 and later
+lists only names and locations by default. With descriptions turned on, it
+shortens them first when the skill list exceeds its context budget, then leaves
+out some skills ([documentation](https://learn.chatgpt.com/docs/build-skills),
+read 2026-12-25). So the name has to describe the job by itself: a trigger term
+that appears only in the description may never reach the model. The snippet
+helps for the two bundled skills because it names them. We have no recorded
+evaluation on Codex. For users: [installation.md](installation.md#codex-skill-descriptions).
+
+## Claude Code plugin
+
+`.claude-plugin/` holds two manifests that let Claude Code install the `skills/`
+folder as a plugin. They are metadata: no hooks, commands, or code. A plugin
+can't carry the always-on snippet as instructions, because Claude Code doesn't
+load a `CLAUDE.md` from a plugin, so the snippet stays a manual step.
 
 ## Limits
 

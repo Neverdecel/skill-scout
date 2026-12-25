@@ -1,6 +1,7 @@
 ---
 name: skill-curation
 description: Use ONLY when the user explicitly asks to review, audit, curate, merge, consolidate, deduplicate, or prune their existing agent skills. Do not use for ordinary work, for capturing new skills from a session, or for unsolicited cleanup.
+license: MIT
 ---
 
 # Skill curation

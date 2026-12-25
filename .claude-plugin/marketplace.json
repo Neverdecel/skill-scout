@@ -1,0 +1,12 @@
+{
+  "name": "neverdecel-skill-scout",
+  "description": "The skill-scout plugin: two agent skills to save and curate your own skills",
+  "owner": { "name": "Neverdecel" },
+  "plugins": [
+    {
+      "name": "skill-scout",
+      "source": "./",
+      "description": "Proposes saving procedures you keep re-explaining as agent skills, and asks before it writes. Also reviews your existing skills on request."
+    }
+  ]
+}
