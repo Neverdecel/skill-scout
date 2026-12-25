@@ -43,6 +43,26 @@ ln -s "$PWD/skill-scout/skills/skill-curation" ~/.agents/skills/skill-curation
 With the [`skills` CLI](https://github.com/vercel-labs/skills):
 `npx skills add Neverdecel/skill-scout`.
 
+### Claude Code: install as a plugin
+
+In a session, with Claude Code 2.1.275 or later:
+
+```text
+/plugin install skill-scout --marketplace Neverdecel/skill-scout
+```
+
+From your shell, with 2.1.292 or later:
+
+```sh
+claude plugin install skill-scout --marketplace Neverdecel/skill-scout
+```
+
+The plugin contains the two skills, not the always-on snippet; for that, see
+[section 2](#2-always-on-snippet-optional). Use the plugin or one of the
+methods above, not both, or Claude Code lists each skill twice. Plugin skills
+carry the plugin name: `/skill-scout:skill-scout` and
+`/skill-scout:skill-curation`.
+
 ### Codex: skill descriptions
 
 Codex CLI 0.176.0 and later gives the model only the name and location of each
@@ -114,9 +134,14 @@ one or two sentences and **not** write it until you answer.
 
 `git pull` in the clone. Copied folders need copying again; symlinks don't.
 
+Claude Code plugin: `claude plugin update skill-scout@neverdecel-skill-scout`.
+Automatic updates are off by default for third-party marketplaces.
+
 ## Uninstall
 
-Delete the two skill folders and remove the snippet. Skills you saved stay on
+Delete the two skill folders and remove the snippet. For the Claude Code
+plugin, run `claude plugin uninstall skill-scout@neverdecel-skill-scout`
+instead of deleting folders. Skills you saved stay on
 disk until you delete them.
 
 ## Troubleshooting

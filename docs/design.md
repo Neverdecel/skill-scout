@@ -72,6 +72,13 @@ that appears only in the description may never reach the model. The snippet
 helps for the two bundled skills because it names them. We have no recorded
 evaluation on Codex. For users: [installation.md](installation.md#codex-skill-descriptions).
 
+## Claude Code plugin
+
+`.claude-plugin/` holds two manifests that let Claude Code install the `skills/`
+folder as a plugin. They are metadata: no hooks, commands, or code. A plugin
+can't carry the always-on snippet as instructions, because Claude Code doesn't
+load a `CLAUDE.md` from a plugin, so the snippet stays a manual step.
+
 ## Limits
 
 Consent and secret exclusion are instructions to the model. They are not a

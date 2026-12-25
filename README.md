@@ -40,6 +40,14 @@ npx skills add Neverdecel/skill-scout
 
 The [`skills` CLI](https://github.com/vercel-labs/skills) needs Node.js 22.20 or later and knows each harness's paths. Select both skills when it asks. By default it installs into the current project; add `-g` to install for all your projects.
 
+**As a Claude Code plugin** (2.1.275 or later), type this in a session:
+
+```text
+/plugin install skill-scout --marketplace Neverdecel/skill-scout
+```
+
+The plugin contains the two skills, not the always-on snippet. Add the snippet by hand if you want the agent to check at stopping points. Use either the plugin or `npx skills`, not both.
+
 To install by hand, copy both folders into a skills directory your harness reads:
 
 ```sh
