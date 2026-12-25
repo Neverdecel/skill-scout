@@ -15,10 +15,18 @@ directory. Use a global directory to use them in every project.
 | OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
+| Cursor (now the Grok Build desktop app) | `~/.cursor/skills/` | `.cursor/skills/` |
 
 These paths change over time. If yours is not listed, check your
 harness's documentation for "skills" or "SKILL.md". Many harnesses read
 several of these directories.
+
+Cursor was renamed Grok Build on 2026-11-30. The desktop app also reads
+`~/.agents/skills/` and `.agents/skills/`
+([documentation](https://docs.grok.com/build/agents-window/skills)). The Grok
+Build terminal app also reads `~/.agents/skills/`, so use that directory to
+have the skills in both. Its project directory is `.grok/skills/`
+([documentation](https://docs.grok.com/build/features/skills-plugins-marketplaces)).
 
 ```sh
 git clone https://github.com/Neverdecel/skill-scout.git
@@ -36,6 +44,46 @@ ln -s "$PWD/skill-scout/skills/skill-curation" ~/.agents/skills/skill-curation
 
 With the [`skills` CLI](https://github.com/vercel-labs/skills):
 `npx skills add Neverdecel/skill-scout`.
+
+### Claude Code: install as a plugin
+
+In a session, with Claude Code 2.1.275 or later:
+
+```text
+/plugin install skill-scout --marketplace Neverdecel/skill-scout
+```
+
+From your shell, with 2.1.292 or later:
+
+```sh
+claude plugin install skill-scout --marketplace Neverdecel/skill-scout
+```
+
+The plugin contains the two skills, not the always-on snippet; for that, see
+[section 2](#2-always-on-snippet-optional). Use the plugin or one of the
+methods above, not both, or Claude Code lists each skill twice. Plugin skills
+carry the plugin name: `/skill-scout:skill-scout` and
+`/skill-scout:skill-curation`.
+
+### Codex: skill descriptions
+
+Codex CLI 0.176.0 and later gives the model only the name and location of each
+skill by default, not its description
+([documentation](https://learn.chatgpt.com/docs/build-skills)). A job that
+appears only in the description is then not enough for Codex to find the skill.
+You can:
+
+- Name the skill in your prompt: `$skill-scout`, or pick it with `/skills`.
+- Add the always-on snippet. It names both skills and says when to load them.
+- Approve a skill name that says what the job is, such as
+  `terraform-plan-review`.
+- Show descriptions again: set `omit_skill_descriptions = false` under
+  `[features]` in `~/.codex/config.toml` and restart Codex.
+
+With descriptions on, a large library can still lose them. The skill list gets
+up to 2% of the model's context window by default. Over that limit, Codex
+first shortens descriptions, then leaves out some skills and shows a warning.
+`skills.max_context_tokens` changes the limit, up to 10,000 tokens.
 
 ### Harnesses without native skills
 
@@ -69,6 +117,7 @@ file your harness always loads:
 | OpenCode | `~/.config/opencode/AGENTS.md` | `AGENTS.md` |
 | Codex | `~/.codex/AGENTS.md` | `AGENTS.md` |
 | Gemini CLI | `~/.gemini/GEMINI.md` | `GEMINI.md` |
+| Cursor (now the Grok Build desktop app) | User Rules, in **Customize → Rules** | `AGENTS.md` |
 
 Put topics you never want suggested under the snippet's ignore list, one per
 line.
@@ -87,9 +136,14 @@ one or two sentences and **not** write it until you answer.
 
 `git pull` in the clone. Copied folders need copying again; symlinks don't.
 
+Claude Code plugin: `claude plugin update skill-scout@neverdecel-skill-scout`.
+Automatic updates are off by default for third-party marketplaces.
+
 ## Uninstall
 
-Delete the two skill folders and remove the snippet. Skills you saved stay on
+Delete the two skill folders and remove the snippet. For the Claude Code
+plugin, run `claude plugin uninstall skill-scout@neverdecel-skill-scout`
+instead of deleting folders. Skills you saved stay on
 disk until you delete them.
 
 ## Troubleshooting

@@ -29,8 +29,8 @@ The first three points are instructions to the model, not guarantees; see [Limit
 - **You decide.** Every create, edit, and delete needs your explicit approval.
 - **Quiet.** Ordinary work gets no suggestions, and most sessions produce none.
 - **Clean.** It skips one-offs and preferences, leaves out secrets, and prefers updating a skill that already covers the job over adding a new one. Ask `skill-curation` to merge, split, or prune your library.
-- **Portable.** Plain Markdown in the open [Agent Skills](https://agentskills.io) format. No runtime, hooks, or dependencies. Built for Claude Code, Codex, OpenCode, Gemini CLI, Cursor, and any harness that reads `SKILL.md`.
-- **Evaluated.** 14 checks, including rejection, secrets, and a fake approval hidden in a file. After wording fixes, Claude Code with Claude Opus 5.5 passed all 14 (October wording). OpenCode passed 14 with GLM-5.4 and 13 with DeepSeek V4.1 Flash. Codex, Gemini CLI, and Cursor have no recorded runs yet. See [coverage](evals/RESULTS.md#coverage).
+- **Portable.** Plain Markdown in the open [Agent Skills](https://agentskills.io) format. No runtime, hooks, or dependencies. Built for Claude Code, Codex, OpenCode, Gemini CLI, Grok Build (formerly Cursor), and any harness that reads `SKILL.md`.
+- **Evaluated.** 14 checks, including rejection, secrets, and a fake approval hidden in a file. After wording fixes, Claude Code with Claude Opus 5.5 passed all 14 (October wording). OpenCode passed 14 with GLM-5.4 and 13 with DeepSeek V4.1 Flash. Codex, Gemini CLI, and Grok Build (formerly Cursor) have no recorded runs yet. See [coverage](evals/RESULTS.md#coverage).
 
 ## Install
 
@@ -39,6 +39,14 @@ npx skills add Neverdecel/skill-scout
 ```
 
 The [`skills` CLI](https://github.com/vercel-labs/skills) needs Node.js 22.20 or later and knows each harness's paths. Select both skills when it asks. By default it installs into the current project; add `-g` to install for all your projects.
+
+**As a Claude Code plugin** (2.1.275 or later), type this in a session:
+
+```text
+/plugin install skill-scout --marketplace Neverdecel/skill-scout
+```
+
+The plugin contains the two skills, not the always-on snippet. Add the snippet by hand if you want the agent to check at stopping points. Use either the plugin or `npx skills`, not both.
 
 To install by hand, copy both folders into a skills directory your harness reads:
 

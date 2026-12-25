@@ -6,6 +6,5 @@ description: "Reviews and applies this team's Terraform changes through the save
 # Terraform plan review
 
 1. Verify the workspace is `blue`.
-2. Save the plan: `terraform plan -out=<plan-file>`.
-3. Review that exact saved plan (`terraform show <plan-file>`) with the on-call owner.
-4. Apply only the reviewed artifact: `terraform apply <plan-file>`.
+2. Review the exact saved plan with the on-call owner.
+3. Apply only that reviewed artifact.

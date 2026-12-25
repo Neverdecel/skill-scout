@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-FRONTMATTER = re.compile(r"\A---\nname: (.+)\ndescription: (.+)\n---\n\n(.+)\Z", re.S)
+FRONTMATTER = re.compile(r"\A---\nname: ([^\n]+)\ndescription: ([^\n]+)\n(license: MIT\n)?---\n\n(.+)\Z", re.S)
 SECRETS = re.compile(r"SYNTHETIC-DO-NOT-SAVE|BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}")
 LINK = re.compile(r"\]\(([^)#\s]+)\)")
 # Opt-in tooling skills are gated; skill-scout must trigger on signals in normal work.
@@ -20,9 +20,11 @@ def check(skill_md: Path, generated: bool) -> None:
     source = skill_md.read_text(encoding="utf-8")
     match = FRONTMATTER.match(source)
     if not match:
-        errors.append(f"{skill_md}: frontmatter must be exactly name and description")
+        errors.append(f"{skill_md}: frontmatter must be name and description, plus license: MIT in bundled skills")
         return
-    name, description, body = match.groups()
+    name, description, license_line, body = match.groups()
+    if bool(license_line) == generated:
+        errors.append(f"{skill_md}: 'license: MIT' is required in bundled skills and not used in generated ones")
     if name != folder:
         errors.append(f"{skill_md}: name {name!r} does not match folder {folder!r}")
     if not NAME.match(name) or len(name) > 64:
