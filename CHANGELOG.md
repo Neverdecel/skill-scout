@@ -6,7 +6,10 @@
 - README: the manual install creates the skills folder first; the copy failed when it didn't exist.
 
 ### Changed
-- README: consent, quietness and secret exclusion are described as instructions to the model. The evaluation summary says which 14 checks ran, and "Limits" covers loading saved skills, including on Codex.
+- README: states once, above the list of benefits, that approval, quietness and what gets skipped are instructions to the model, not guarantees.
+- README: the evaluation summary no longer calls the 14 checks "14 behavior scenarios", and names the harnesses without recorded runs.
+- README: "Limits" covers loading saved skills, including on Codex.
+- README: the example is no longer described as containing only the steps the user stated.
 
 ## 0.1.0 — 2026-12-23
 
